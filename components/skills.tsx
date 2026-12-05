@@ -1,118 +1,82 @@
 "use client"
 
 import { Card, CardContent } from "@/components/ui/card"
-import {
-  FaAngular,
-  FaCss3Alt,
-  FaHtml5,
-  FaJava,
-  FaJs,
-  FaNodeJs,
-  FaPhp,
-  FaPython,
-  FaReact,
-} from "react-icons/fa"
-import {
-  SiAmazonwebservices,
-  SiBootstrap,
-  SiCloudinary,
-  SiDbeaver,
-  SiDjango,
-  SiDocker,
-  SiDotnet,
-  SiExpress,
-  SiGit,
-  SiGithub,
-  SiJest,
-  SiLaravel,
-  SiLiquibase,
-  SiMongodb,
-  SiMysql,
-  SiNestjs,
-  SiNextdotjs,
-  SiPostgresql,
-  SiPostman,
-  SiPrisma,
-  SiResend,
-  SiSqlite,
-  SiStripe,
-  SiTailwindcss,
-  SiTypescript,
-} from "react-icons/si"
 import { Cloud, Code2, Database, GitBranch, Server, TestTube2 } from "lucide-react"
+
+const logo = (slug: string) => `https://cdn.simpleicons.org/${slug}`
 
 const skillCategories = [
   {
     title: "Frontend",
     icon: Code2,
     skills: [
-      { name: "Angular", icon: <FaAngular className="text-red-500" />, description: "Building application interfaces and connecting them to backend APIs." },
-      { name: "React.js", icon: <FaReact className="text-sky-400" />, description: "Creating interactive, reusable user interface components." },
-      { name: "Next.js", icon: <SiNextdotjs />, description: "Developing and maintaining a production company website." },
-      { name: "TypeScript", icon: <SiTypescript className="text-blue-500" />, description: "Writing typed frontend and backend application code." },
-      { name: "JavaScript", icon: <FaJs className="text-yellow-400" />, description: "Building web application features and integrations." },
-      { name: "HTML & CSS", icon: <span className="flex gap-1"><FaHtml5 className="text-orange-500" /><FaCss3Alt className="text-blue-500" /></span>, description: "Structuring pages and styling responsive interfaces." },
-      { name: "Tailwind CSS", icon: <SiTailwindcss className="text-cyan-400" />, description: "Styling application interfaces with utility classes." },
-      { name: "Bootstrap", icon: <SiBootstrap className="text-violet-500" />, description: "Building responsive web layouts." },
+      { name: "Angular", icon: "angular", description: "Building application interfaces and connecting them to backend APIs." },
+      { name: "React.js", icon: "react", description: "Creating interactive, reusable user interface components." },
+      { name: "Next.js", icon: "nextdotjs", description: "Developing and maintaining a production company website." },
+      { name: "TypeScript", icon: "typescript", description: "Writing typed frontend and backend application code." },
+      { name: "JavaScript", icon: "javascript", description: "Building web application features and integrations." },
+      { name: "HTML & CSS", icon: "html5", description: "Structuring pages and styling responsive interfaces." },
+      { name: "Tailwind CSS", icon: "tailwindcss", description: "Styling application interfaces with utility classes." },
+      { name: "Bootstrap", icon: "bootstrap", description: "Building responsive web layouts." },
     ],
   },
   {
     title: "Backend",
     icon: Server,
     skills: [
-      { name: "NestJS", icon: <SiNestjs className="text-red-500" />, description: "Creating structured backend services and REST APIs." },
-      { name: "Node.js", icon: <FaNodeJs className="text-green-500" />, description: "Developing server-side application features." },
-      { name: "Express.js", icon: <SiExpress />, description: "Building web services and API endpoints." },
-      { name: "Django", icon: <SiDjango className="text-green-600" />, description: "Developing Python web applications." },
-      { name: "Laravel", icon: <SiLaravel className="text-red-500" />, description: "Building backend applications with PHP." },
-      { name: "ASP.NET Core", icon: <SiDotnet className="text-purple-500" />, description: "Building web APIs and application services." },
-      { name: "PHP", icon: <FaPhp className="text-indigo-400" />, description: "Developing server-side web application features." },
-      { name: "Python", icon: <FaPython className="text-blue-400" />, description: "Working across web applications and integrations." },
-      { name: "Java", icon: <FaJava className="text-orange-500" />, description: "Programming language used in my broader development toolkit." },
+      { name: "NestJS", icon: "nestjs", description: "Creating structured backend services and REST APIs." },
+      { name: "Node.js", icon: "nodedotjs", description: "Developing server-side application features." },
+      { name: "Express.js", icon: "express", description: "Building web services and API endpoints." },
+      { name: "Django", icon: "django", description: "Developing Python web applications." },
+      { name: "Laravel", icon: "laravel", description: "Building backend applications with PHP." },
+      { name: "ASP.NET Core", icon: "dotnet", description: "Building web APIs and application services." },
+      { name: "PHP", icon: "php", description: "Developing server-side web application features." },
+      { name: "Python", icon: "python", description: "Working across web applications and integrations." },
+      { name: "Java", icon: "openjdk", description: "Programming language used in my broader development toolkit." },
     ],
   },
   {
     title: "Databases & Data",
     icon: Database,
     skills: [
-      { name: "MySQL", icon: <SiMysql className="text-sky-600" />, description: "Relational database used with backend services." },
-      { name: "Microsoft SQL Server", icon: <Database className="text-red-500" />, description: "Relational database used across business applications." },
-      { name: "PostgreSQL", icon: <SiPostgresql className="text-blue-500" />, description: "Relational database used in application projects." },
-      { name: "MongoDB", icon: <SiMongodb className="text-green-500" />, description: "Document database used in full-stack projects." },
-      { name: "SQLite", icon: <SiSqlite />, description: "Lightweight relational storage for application projects." },
-      { name: "Prisma ORM", icon: <SiPrisma />, description: "Database access and schema work in Node.js services." },
-      { name: "Liquibase", icon: <SiLiquibase className="text-blue-500" />, description: "Managing and applying database schema changes." },
+      { name: "MySQL", icon: "mysql", description: "Relational database used with backend services." },
+      { name: "Microsoft SQL Server", icon: "microsoftsqlserver", description: "Relational database used across business applications." },
+      { name: "PostgreSQL", icon: "postgresql", description: "Relational database used in application projects." },
+      { name: "MongoDB", icon: "mongodb", description: "Document database used in full-stack projects." },
+      { name: "SQLite", icon: "sqlite", description: "Lightweight relational storage for application projects." },
+      { name: "Prisma ORM", icon: "prisma", description: "Database access and schema work in Node.js services." },
+      { name: "Liquibase", icon: "liquibase", description: "Managing and applying database schema changes." },
     ],
   },
   {
     title: "Cloud & DevOps",
     icon: Cloud,
     skills: [
-      { name: "AWS", icon: <SiAmazonwebservices className="text-orange-400" />, description: "Using ECS, ECR, Lambda, SAM, RDS, IAM, Cognito, SES and related services." },
-      { name: "Docker", icon: <SiDocker className="text-blue-500" />, description: "Building container images for cloud deployments." },
-      { name: "Azure DevOps", icon: <GitBranch className="text-blue-500" />, description: "Maintaining CI/CD pipelines for automated releases." },
-      { name: "CloudFormation", icon: <Cloud className="text-orange-400" />, description: "Working with infrastructure defined for AWS deployments." },
-      { name: "Feature flags", icon: <GitBranch className="text-primary" />, description: "Controlling feature availability for individual tenants." },
+      { name: "AWS", icon: "amazonaws", description: "Using ECS, ECR, Lambda, SAM, RDS, IAM, Cognito, SES and related services." },
+      { name: "Docker", icon: "docker", description: "Building container images for cloud deployments." },
+      { name: "Azure DevOps", icon: "azuredevops", description: "Maintaining CI/CD pipelines for automated releases." },
+      { name: "CloudFormation", icon: "amazonaws", description: "Working with infrastructure defined for AWS deployments." },
+      { name: "Feature flags", icon: "git", description: "Controlling feature availability for individual tenants." },
     ],
   },
   {
     title: "Testing",
     icon: TestTube2,
     skills: [
-      { name: "Jest", icon: <SiJest className="text-red-500" />, description: "Writing unit tests for application code." },
-      { name: "Playwright", icon: <TestTube2 className="text-green-500" />, description: "Automating end-to-end browser tests." },
+      { name: "Jest", icon: "jest", description: "Writing unit tests for application code." },
+      { name: "Playwright", icon: "playwright", description: "Automating end-to-end browser tests." },
     ],
   },
   {
     title: "Tools",
     icon: GitBranch,
     skills: [
-      { name: "Postman", icon: <SiPostman className="text-orange-500" />, description: "Exploring and testing API requests." },
-      { name: "Git & GitHub", icon: <span className="flex gap-1"><SiGit className="text-orange-500" /><SiGithub /></span>, description: "Tracking code changes and collaborating on repositories." },
-      { name: "DBeaver", icon: <SiDbeaver className="text-amber-500" />, description: "Inspecting databases and investigating application data." },
-      { name: "Stripe", icon: <SiStripe className="text-violet-500" />, description: "Integrating payment flows and webhook handling." },
-      { name: "Resend", icon: <SiResend />, description: "Connecting application email delivery." },
-      { name: "Cloudinary", icon: <SiCloudinary className="text-blue-500" />, description: "Managing media assets in web application projects." },
+      { name: "Postman", icon: "postman", description: "Exploring and testing API requests." },
+      { name: "Git & GitHub", icon: "github", description: "Tracking code changes and collaborating on repositories." },
+      { name: "DBeaver", icon: "dbeaver", description: "Inspecting databases and investigating application data." },
+      { name: "Stripe", icon: "stripe", description: "Integrating payment flows and webhook handling." },
+      { name: "Resend", icon: "resend", description: "Connecting application email delivery." },
+      { name: "Cloudinary", icon: "cloudinary", description: "Managing media assets in web application projects." },
     ],
   },
 ]
@@ -135,7 +99,7 @@ export function Skills() {
                 <div className="space-y-3">
                   {category.skills.map((skill) => (
                     <div key={skill.name} className="flex items-center gap-3 rounded-xl border border-border p-3.5 transition-all duration-200 hover:translate-x-1 hover:border-primary/50 hover:bg-primary/5">
-                      <span className="flex h-9 w-9 shrink-0 items-center justify-center text-2xl transition-transform duration-200 group-hover:scale-105">{skill.icon}</span>
+                      <span className="flex h-9 w-9 shrink-0 items-center justify-center transition-transform duration-200 group-hover:scale-105"><img src={logo(skill.icon)} alt="" aria-hidden="true" loading="lazy" className="h-6 w-6 object-contain" /></span>
                       <span className="min-w-0"><span className="block font-medium">{skill.name}</span><span className="mt-0.5 block text-xs leading-relaxed text-muted-foreground">{skill.description}</span></span>
                     </div>
                   ))}

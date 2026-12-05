@@ -3,32 +3,29 @@
 import { Card, CardContent } from "@/components/ui/card"
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
 import { BriefcaseBusiness, Building2, GitBranch, Megaphone, TestTube2 } from "lucide-react"
-import type { ReactNode } from "react"
-import { FaAngular, FaHtml5, FaJs, FaNodeJs, FaPhp, FaPython } from "react-icons/fa"
-import { SiAmazonwebservices, SiDocker, SiExpress, SiJest, SiLiquibase, SiMysql, SiNestjs, SiNextdotjs, SiPrisma, SiResend, SiStripe, SiTypescript } from "react-icons/si"
 
-const toolIcons: Record<string, ReactNode> = {
-  Angular: <FaAngular className="text-red-500" />,
-  TypeScript: <SiTypescript className="text-blue-500" />,
-  NestJS: <SiNestjs className="text-red-500" />,
-  "Node.js": <FaNodeJs className="text-green-500" />,
-  Prisma: <SiPrisma />,
-  MySQL: <SiMysql className="text-sky-600" />,
-  AWS: <SiAmazonwebservices className="text-orange-400" />,
-  Docker: <SiDocker className="text-blue-500" />,
-  "Azure DevOps": <GitBranch className="text-blue-500" />,
-  Jest: <SiJest className="text-red-500" />,
-  Playwright: <TestTube2 className="text-green-500" />,
-  "Next.js": <SiNextdotjs />,
-  Liquibase: <SiLiquibase className="text-blue-500" />,
-  Resend: <SiResend />,
-  Stripe: <SiStripe className="text-violet-500" />,
-  JavaScript: <FaJs className="text-yellow-400" />,
-  PHP: <FaPhp className="text-indigo-400" />,
-  Python: <FaPython className="text-blue-400" />,
-  "Express.js": <SiExpress />,
-  "Microsoft SQL Server": <Building2 className="text-red-500" />,
-  HTML: <FaHtml5 className="text-orange-500" />,
+const toolLogoSlugs: Record<string, string> = {
+  Angular: "angular",
+  TypeScript: "typescript",
+  NestJS: "nestjs",
+  "Node.js": "nodedotjs",
+  Prisma: "prisma",
+  MySQL: "mysql",
+  AWS: "amazonaws",
+  Docker: "docker",
+  "Azure DevOps": "azuredevops",
+  Jest: "jest",
+  Playwright: "playwright",
+  "Next.js": "nextdotjs",
+  Liquibase: "liquibase",
+  Resend: "resend",
+  Stripe: "stripe",
+  JavaScript: "javascript",
+  PHP: "php",
+  Python: "python",
+  "Express.js": "express",
+  "Microsoft SQL Server": "microsoftsqlserver",
+  HTML: "html5",
 }
 
 const softwareRoles = [
@@ -100,7 +97,7 @@ export function Experience() {
                 </div>
                 <p className="mb-4 mt-4 text-sm leading-relaxed text-muted-foreground">{item.summary}</p>
                 <div className="mb-4 flex flex-wrap gap-2" aria-label={`Technologies used at ${item.organization}`}>
-                  {item.tools.map((tool) => <span key={tool} role="img" title={tool} aria-label={tool} className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-border bg-muted/70 text-lg text-foreground transition-colors hover:border-primary/50 hover:bg-primary/10">{toolIcons[tool]}</span>)}
+                  {item.tools.map((tool) => <span key={tool} role="img" title={tool} aria-label={tool} className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-border bg-muted/70 transition-colors hover:border-primary/50 hover:bg-primary/10"><img src={`https://cdn.simpleicons.org/${toolLogoSlugs[tool]}`} alt="" aria-hidden="true" loading="lazy" className="h-5 w-5 object-contain" /></span>)}
                 </div>
                 <ul className="grid gap-x-8 gap-y-3 border-t border-border pt-5 md:grid-cols-2">
                   {item.details.map((detail) => <li key={detail} className="flex gap-3 text-sm leading-relaxed text-muted-foreground"><span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-primary" />{detail}</li>)}
