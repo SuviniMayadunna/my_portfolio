@@ -3,6 +3,7 @@
 import { Card, CardContent } from "@/components/ui/card"
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
 import { BriefcaseBusiness, Building2, GitBranch, Megaphone, TestTube2 } from "lucide-react"
+import { techLogoFallback, techLogoUrl } from "@/lib/tech-logos"
 
 const toolLogoSlugs: Record<string, string> = {
   Angular: "angular",
@@ -11,7 +12,7 @@ const toolLogoSlugs: Record<string, string> = {
   "Node.js": "nodedotjs",
   Prisma: "prisma",
   MySQL: "mysql",
-  AWS: "amazonaws",
+  AWS: "amazonwebservices",
   Docker: "docker",
   "Azure DevOps": "azuredevops",
   Jest: "jest",
@@ -97,7 +98,7 @@ export function Experience() {
                 </div>
                 <p className="mb-4 mt-4 text-sm leading-relaxed text-muted-foreground">{item.summary}</p>
                 <div className="mb-4 flex flex-wrap gap-2" aria-label={`Technologies used at ${item.organization}`}>
-                  {item.tools.map((tool) => <span key={tool} role="img" title={tool} aria-label={tool} className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-border bg-muted/70 transition-colors hover:border-primary/50 hover:bg-primary/10"><img src={`https://cdn.simpleicons.org/${toolLogoSlugs[tool]}`} alt="" aria-hidden="true" loading="lazy" className="h-5 w-5 object-contain" /></span>)}
+                  {item.tools.map((tool) => <span key={tool} role="img" title={tool} aria-label={tool} className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-border bg-muted/70 transition-colors hover:border-primary/50 hover:bg-primary/10"><img src={techLogoUrl(toolLogoSlugs[tool])} alt="" aria-hidden="true" loading="lazy" onError={(event) => { event.currentTarget.onerror = null; event.currentTarget.src = techLogoFallback(tool) }} className="h-5 w-5 object-contain" /></span>)}
                 </div>
                 <ul className="grid gap-x-8 gap-y-3 border-t border-border pt-5 md:grid-cols-2">
                   {item.details.map((detail) => <li key={detail} className="flex gap-3 text-sm leading-relaxed text-muted-foreground"><span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-primary" />{detail}</li>)}

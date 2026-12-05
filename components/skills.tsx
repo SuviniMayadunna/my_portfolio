@@ -2,8 +2,7 @@
 
 import { Card, CardContent } from "@/components/ui/card"
 import { Cloud, Code2, Database, GitBranch, Server, TestTube2 } from "lucide-react"
-
-const logo = (slug: string) => `https://cdn.simpleicons.org/${slug}`
+import { techLogoFallback, techLogoUrl } from "@/lib/tech-logos"
 
 const skillCategories = [
   {
@@ -52,10 +51,10 @@ const skillCategories = [
     title: "Cloud & DevOps",
     icon: Cloud,
     skills: [
-      { name: "AWS", icon: "amazonaws", description: "Using ECS, ECR, Lambda, SAM, RDS, IAM, Cognito, SES and related services." },
+      { name: "AWS", icon: "amazonwebservices", description: "Using ECS, ECR, Lambda, SAM, RDS, IAM, Cognito, SES and related services." },
       { name: "Docker", icon: "docker", description: "Building container images for cloud deployments." },
       { name: "Azure DevOps", icon: "azuredevops", description: "Maintaining CI/CD pipelines for automated releases." },
-      { name: "CloudFormation", icon: "amazonaws", description: "Working with infrastructure defined for AWS deployments." },
+      { name: "CloudFormation", icon: "amazonwebservices", description: "Working with infrastructure defined for AWS deployments." },
       { name: "Feature flags", icon: "git", description: "Controlling feature availability for individual tenants." },
     ],
   },
@@ -99,7 +98,7 @@ export function Skills() {
                 <div className="space-y-3">
                   {category.skills.map((skill) => (
                     <div key={skill.name} className="flex items-center gap-3 rounded-xl border border-border p-3.5 transition-all duration-200 hover:translate-x-1 hover:border-primary/50 hover:bg-primary/5">
-                      <span className="flex h-9 w-9 shrink-0 items-center justify-center transition-transform duration-200 group-hover:scale-105"><img src={logo(skill.icon)} alt="" aria-hidden="true" loading="lazy" className="h-6 w-6 object-contain" /></span>
+                      <span className="flex h-9 w-9 shrink-0 items-center justify-center transition-transform duration-200 group-hover:scale-105"><img src={techLogoUrl(skill.icon)} alt="" aria-hidden="true" loading="lazy" onError={(event) => { event.currentTarget.onerror = null; event.currentTarget.src = techLogoFallback(skill.name) }} className="h-6 w-6 object-contain" /></span>
                       <span className="min-w-0"><span className="block font-medium">{skill.name}</span><span className="mt-0.5 block text-xs leading-relaxed text-muted-foreground">{skill.description}</span></span>
                     </div>
                   ))}
