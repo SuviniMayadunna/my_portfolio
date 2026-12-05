@@ -25,6 +25,9 @@ export function Footer() {
               <a href="#about" className="text-muted-foreground hover:text-primary transition-colors text-sm">
                 About
               </a>
+              <a href="#experience" className="text-muted-foreground hover:text-primary transition-colors text-sm">
+                Experience
+              </a>
               <a href="#projects" className="text-muted-foreground hover:text-primary transition-colors text-sm">
                 Projects
               </a>
